@@ -1,4 +1,3 @@
-class FilmsController < ApplicationController
-  def index
-  end
+def index
+  @films = Film.all
 end

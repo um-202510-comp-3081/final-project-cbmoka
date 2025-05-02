@@ -1,2 +1,31 @@
-<h1>Films#index</h1>
-<p>Find me in app/views/films/index.html.erb</p>
+<h2>Films</h2>
+<input type="text" id="film-search" placeholder="Search films...">
+
+<table id="film-table">
+  <thead>
+    <tr><th>Title</th><th>Date</th><th>Venue</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    <% @films.each do |film| %>
+      <tr>
+        <td><%= film.title %></td>
+        <td><%= film.screening_date %></td>
+        <td><%= film.venue %></td>
+        <td><%= film.status %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<script>
+document.getElementById("film-search").addEventListener("input", function () {
+  const term = this.value.toLowerCase();
+  const rows = document.querySelectorAll("#film-table tbody tr");
+  rows.forEach(row => {
+    const match = Array.from(row.children).some(cell =>
+      cell.textContent.toLowerCase().includes(term)
+    );
+    row.style.display = match ? "" : "none";
+  });
+});
+</script>
